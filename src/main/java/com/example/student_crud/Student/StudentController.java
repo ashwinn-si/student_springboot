@@ -51,4 +51,16 @@ public class StudentController {
             return null;
         }
     }
+    @PatchMapping("/update-student/{rollNumber}")
+    void updateStudentDetails(
+            @RequestParam(required = false) String fatherName,
+            @RequestParam(required = false) String motherName,
+            @RequestParam(required = false) String name,
+            @PathVariable String rollNumber
+    ) {
+        studentService.updateStudent(rollNumber,
+                Optional.ofNullable(fatherName),
+                Optional.ofNullable(motherName),
+                Optional.ofNullable(name));
+    }
 }

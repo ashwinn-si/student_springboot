@@ -28,6 +28,23 @@ public class StudentService {
         // need to throw error
     }
 
+    public void updateStudent(
+            String rollNumber,
+            Optional<String> name,
+            Optional<String> fatherName,
+            Optional<String> motherName) {
+        //error handling padikanum
+        Student student = studentRepository.findByRollNumber(rollNumber)
+                .orElseThrow(() -> new Error("Student Not Found: " + rollNumber));
+
+        name.ifPresent(student::setName);
+        fatherName.ifPresent(student::setFatherName);
+        motherName.ifPresent(student::setMotherName);
+
+        studentRepository.save(student);
+    }
+
+
     //need to learn how to write get all similar student by name, fatherName, motherName, rollNumber and pagination
     List<Student> getAllStudent() {
         return studentRepository.findAll();
